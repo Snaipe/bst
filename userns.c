@@ -174,7 +174,10 @@ void id_map_generate(id_map allotted, id_map out, const char *subid_path, const 
 	while (i < MAX_USER_MAPPINGS) {
 
 		if (range.length == 0) {
-			range = allotted[++i];
+			if (++i >= MAX_USER_MAPPINGS) {
+				break;
+			}
+			range = allotted[i];
 			continue;
 		}
 
@@ -313,12 +316,18 @@ void id_map_project(id_map map, id_map onto, id_map out)
 
 	while (i < MAX_USER_MAPPINGS && j < MAX_USER_MAPPINGS) {
 		if (range.length == 0) {
-			range = map[++i];
+			if (++i >= MAX_USER_MAPPINGS) {
+				break;
+			}
+			range = map[i];
 			continue;
 		}
 
 		if (onto_range.length == 0) {
-			onto_range = onto[++j];
+			if (++j >= MAX_USER_MAPPINGS) {
+				break;
+			}
+			onto_range = onto[j];
 			continue;
 		}
 
