@@ -256,6 +256,9 @@ static void handle_climit_arg(struct entry_settings *opts, char *optarg, bool cr
 	if (arg == NULL) {
 		errx(2, "--limit takes an argument in the form resource=value");
 	}
+	if (opts->nactiveclimits >= MAX_CGROUPS) {
+		errx(1, "can only set a maximum of %d limits", MAX_CGROUPS);
+	}
 
 	opts->climits[opts->nactiveclimits].fname = name;
 	opts->climits[opts->nactiveclimits].limit = arg;
