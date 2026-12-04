@@ -238,8 +238,11 @@ void mount_entries(const char *root, const struct mount_entry *mounts, size_t nm
 		   mounting something with the same source and target as one of our
 		   default mounts. Right now, the only case where this applies is the
 		   automatic /proc remount. */
+		const char *proc_suffix = "/proc";
 		size_t targetlen = strlen(target);
-		if (strcmp(mnt->source, "proc") == 0 && strcmp(target + targetlen - 5, "/proc") == 0) {
+		size_t suffixlen = strlen(proc_suffix);
+		if (strcmp(mnt->source, "proc") == 0 && targetlen >= suffixlen &&
+				strcmp(target + targetlen - suffixlen, proc_suffix) == 0) {
 			umount2(target, MNT_DETACH);
 		}
 
